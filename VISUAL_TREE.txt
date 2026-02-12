@@ -1,0 +1,203 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    DASHBOARD KEHADIRAN DAMKAR - VISUAL TREE                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📱 DamkarDashboardApp (MaterialApp)
+    └── 🏠 HomeScreen (Scaffold)
+        ├── 📋 SafeArea
+        │   ├── 📌 HeaderWidget (Sticky)
+        │   │   ├── 📝 "Dashboard" Title
+        │   │   ├── 🔴 "LIVE OPERASIONAL" (with pulse animation)
+        │   │   ├── 🔔 Notification Icon (with badge)
+        │   │   └── 👤 Profile Avatar
+        │   │
+        │   └── 📜 SingleChildScrollView
+        │       └── 📦 Column (padding: 20px)
+        │           │
+        │           ├── 📊 AttendanceCard
+        │           │   ├── 🔢 Total Personel: 250
+        │           │   ├── 🏷️ Badge: "SESSION: MALAM"
+        │           │   ├── 📈 Grid (2 columns)
+        │           │   │   ├── ✅ Hadir: 238 (95.2%)
+        │           │   │   └── ⚠️ Izin/Sakit: 12 (4.8%)
+        │           │   └── ⏰ Update: 19:42 WIB
+        │           │
+        │           ├── 🕐 ShiftCard
+        │           │   ├── 📅 Icon Schedule
+        │           │   ├── 📝 "Shift Berlangsung"
+        │           │   ├── 👥 "Regu B (19:00 - 07:00)"
+        │           │   └── 🔴 Button "Absen Pulang"
+        │           │
+        │           └── 🗺️ SectorMonitoring
+        │               ├── 📌 Header
+        │               │   ├── "Monitoring Sektor"
+        │               │   └── "LIHAT SEMUA" button
+        │               │
+        │               ├── 🏢 SectorCard (Sektor Pusat)
+        │               │   ├── 🚒 Icon: local_fire_department
+        │               │   ├── 📍 "Sektor Pusat - JAKARTA PUSAT"
+        │               │   ├── 💯 100% - "Lengkap"
+        │               │   └── 📊 Grid (3 columns)
+        │               │       ├── Regu A: Standby
+        │               │       ├── Regu B: On-Duty ✅
+        │               │       └── Regu C: Off
+        │               │
+        │               ├── 🏢 SectorCard (Sektor Utara)
+        │               │   ├── 🏙️ Icon: apartment
+        │               │   ├── 📍 "Sektor Utara - TANJUNG PRIOK"
+        │               │   ├── 📊 92% - "1 Izin"
+        │               │   └── 📊 Grid (3 columns)
+        │               │       ├── Regu A: Off
+        │               │       ├── Regu B: On-Duty ✅
+        │               │       └── Regu C: Standby
+        │               │
+        │               ├── 📋 Compact Card (Sektor Barat)
+        │               │   ├── 🧭 Icon: explore
+        │               │   └── ✅ "Lengkap"
+        │               │
+        │               └── 📋 Compact Card (Sektor Selatan)
+        │                   ├── 📍 Icon: location_on
+        │                   └── ✅ "Lengkap"
+        │
+        ├── 🔴 FloatingActionButton
+        │   └── 🚨 Icon: add_alert
+        │
+        └── 📱 BottomNavigationBar
+            ├── 🏠 Beranda (Active) 🔴
+            ├── 📜 Riwayat
+            ├── 📅 Jadwal
+            └── 👤 Profil
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                              WIDGET HIERARCHY                                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+MaterialApp
+└── HomeScreen (StatefulWidget)
+    └── Scaffold
+        ├── body: SafeArea
+        │   └── Column
+        │       ├── HeaderWidget (StatelessWidget)
+        │       │   └── Container
+        │       │       └── Row
+        │       │           ├── Column (Title + Status)
+        │       │           │   └── _PulseAnimation (StatefulWidget)
+        │       │           └── Row (Notification + Avatar)
+        │       │
+        │       └── Expanded
+        │           └── SingleChildScrollView
+        │               └── Column
+        │                   ├── AttendanceCard (StatelessWidget)
+        │                   ├── ShiftCard (StatelessWidget)
+        │                   └── SectorMonitoring (StatelessWidget)
+        │                       ├── SectorCard (StatelessWidget) x2
+        │                       └── Compact Cards x2
+        │
+        ├── floatingActionButton: FloatingActionButton
+        │
+        └── bottomNavigationBar: Container
+            └── SafeArea
+                └── Row
+                    └── _buildNavItem() x4
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                              FILE STRUCTURE                                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📁 damkar_dashboard/
+│
+├── 📁 lib/
+│   ├── 📄 main.dart                    → DamkarDashboardApp (MaterialApp)
+│   │
+│   ├── 📁 screens/
+│   │   └── 📄 home_screen.dart        → HomeScreen + BottomNav + FAB
+│   │
+│   └── 📁 widgets/
+│       ├── 📄 header_widget.dart      → Header + Pulse Animation
+│       ├── 📄 attendance_card.dart    → Attendance Statistics
+│       ├── 📄 shift_card.dart         → Current Shift Info
+│       └── 📄 sector_monitoring.dart  → Sector Cards + Monitoring
+│
+├── 📁 fonts/
+│   └── 📄 README.md                   → Font instructions
+│
+├── 📁 test/
+│   └── 📄 widget_test.dart            → Unit tests
+│
+└── 📚 Documentation/
+    ├── 📄 README_ID.md                → Main documentation
+    ├── 📄 QUICK_START.md              → Quick start guide
+    ├── 📄 PANDUAN_LENGKAP.md          → Complete guide
+    ├── 📄 FONT_SETUP.md               → Font setup
+    ├── 📄 PROJECT_STRUCTURE.md        → Project structure
+    ├── 📄 FEATURES.md                 → Features list
+    ├── 📄 RINGKASAN_PROJECT.md        → Project summary
+    └── 📄 VISUAL_TREE.txt             → This file
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                            COLOR CODING LEGEND                               ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+🔴 Red (#DC2626)      → Primary color, buttons, active states
+🟢 Green (#059669)    → Success, "Hadir", "Lengkap", "On-Duty"
+🟠 Orange (#F97316)   → Warning, partial attendance
+⚪ Gray (#4B5563)     → Inactive, "Off", muted text
+⚫ Black (#111827)    → Main text
+🔵 Blue (Info)        → Links, secondary actions
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                              STATE MANAGEMENT                                ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Current: StatefulWidget (Basic)
+└── _HomeScreenState
+    └── int _selectedIndex (for bottom navigation)
+
+Future: 
+├── Provider / Riverpod
+├── Bloc / Cubit
+└── GetX
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                              DATA FLOW (Future)                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+API Backend
+    ↓
+Service Layer (ApiService)
+    ↓
+State Management (Provider/Bloc)
+    ↓
+Widgets (UI)
+    ↓
+User Interaction
+    ↓
+State Update
+    ↓
+UI Rebuild
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                  NOTES                                       ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+✅ All widgets are StatelessWidget except:
+   - HomeScreen (needs state for navigation)
+   - _PulseAnimation (needs animation controller)
+
+✅ All data is currently static/dummy
+
+✅ Ready for:
+   - API integration
+   - State management implementation
+   - Additional pages (Riwayat, Jadwal, Profil)
+
+✅ Responsive design with:
+   - SafeArea for notch/status bar
+   - SingleChildScrollView for scrolling
+   - Flexible/Expanded for responsive layout

@@ -4,8 +4,8 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 
 class AuthService {
-  static const String baseUrl = 'http://192.168.0.163:8000/api';
-  
+  static const String baseUrl = 'http://192.168.1.14:8000/api';
+
   static const String _keyIsLoggedIn = 'is_logged_in';
   static const String _keyUserData = 'user_data';
   static const String _keyToken = 'auth_token';
@@ -17,7 +17,7 @@ class AuthService {
   AuthService._internal();
 
   SharedPreferences? _prefs;
-  
+
   // Fallback untuk web (in-memory storage)
   final Map<String, dynamic> _webStorage = {};
 
@@ -90,15 +90,12 @@ class AuthService {
     required String password,
   }) async {
     await init();
-    
+
     try {
       final response = await http.post(
         Uri.parse('$baseUrl/login'),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'nip': nip,
-          'password': password,
-        }),
+        body: jsonEncode({'nip': nip, 'password': password}),
       );
 
       final data = jsonDecode(response.body);
@@ -108,60 +105,50 @@ class AuthService {
         final token = data['data']['token'];
         final userData = data['data']['user'];
         final loginTime = DateTime.now().millisecondsSinceEpoch;
-        
+
         await _setBool(_keyIsLoggedIn, true);
         await _setString(_keyUserData, jsonEncode(userData));
         await _setString(_keyToken, token);
         await _setInt(_keyLoginTime, loginTime);
-        
-        return {
-          'success': true,
-          'message': data['message'],
-          'user': userData,
-        };
+
+        return {'success': true, 'message': data['message'], 'user': userData};
       } else {
-        return {
-          'success': false,
-          'message': data['message'] ?? 'Login gagal',
-        };
+        return {'success': false, 'message': data['message'] ?? 'Login gagal'};
       }
     } catch (e) {
-      return {
-        'success': false,
-        'message': 'Koneksi ke server gagal: $e',
-      };
+      return {'success': false, 'message': 'Koneksi ke server gagal: $e'};
     }
   }
 
   // Check if user is logged in
   Future<bool> isLoggedIn() async {
     await init();
-    
+
     final isLoggedIn = _getBool(_keyIsLoggedIn);
-    
+
     if (!isLoggedIn) return false;
-    
+
     // Check if token expired (7 days)
     final loginTime = _getInt(_keyLoginTime);
     final now = DateTime.now().millisecondsSinceEpoch;
     final daysPassed = (now - loginTime) / (1000 * 60 * 60 * 24);
-    
+
     if (daysPassed > 7) {
       // Token expired, logout
       await logout();
       return false;
     }
-    
+
     return true;
   }
 
   // Get saved user data
   Future<Map<String, dynamic>?> getUserData() async {
     await init();
-    
+
     final userDataString = _getString(_keyUserData);
     if (userDataString == null) return null;
-    
+
     try {
       return jsonDecode(userDataString);
     } catch (e) {
@@ -178,7 +165,7 @@ class AuthService {
   // Logout - call API and clear local data
   Future<void> logout() async {
     await init();
-    
+
     try {
       final token = await getToken();
       if (token != null) {
@@ -193,7 +180,7 @@ class AuthService {
     } catch (e) {
       // Ignore error, just clear local data
     }
-    
+
     await _remove(_keyIsLoggedIn);
     await _remove(_keyUserData);
     await _remove(_keyToken);
@@ -203,7 +190,7 @@ class AuthService {
   // Update user data (jika ada perubahan)
   Future<bool> updateUserData(Map<String, dynamic> userData) async {
     await init();
-    
+
     try {
       await _setString(_keyUserData, jsonEncode(userData));
       return true;
@@ -217,11 +204,11 @@ class AuthService {
   // Get login duration in days
   Future<int> getLoginDuration() async {
     await init();
-    
+
     final loginTime = _getInt(_keyLoginTime);
     final now = DateTime.now().millisecondsSinceEpoch;
     final daysPassed = (now - loginTime) / (1000 * 60 * 60 * 24);
-    
+
     return daysPassed.floor();
   }
 
